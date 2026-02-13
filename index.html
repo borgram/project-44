@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan 💛🌙</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+<style>
+  * {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body {
+    height: 100vh;
+    display: grid;
+    place-content: center;
+    background: #0B0C12;
+    perspective: 1000px;
+}
+
+/*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*/
+.pos-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+/*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*/
+.side {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+/*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*/
+._3d {
+    transform-style: preserve-3d;
+}
+/*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*/
+#container {
+    position: relative;
+    height: 250px;
+    transform: rotateZ(25deg) rotateX(0deg) rotateY(-30deg);
+    transition: 0.5s;
+    transform-origin: 50% -155px;
+    animation: rotate 3s infinite alternate;
+    animation-timing-function:ease-in-out;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+}
+@keyframes rotate {
+    to {
+        transform: rotateZ(-25deg)  rotateX(0deg) rotateY(180deg);
+    }
+}
+.cone-cube {
+    transform: translate(-47.5%, -500%);
+    width: 16px;
+    height: 16px;
+}
+.cone-cube::before, .cone-cube::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    width: 2px;
+    height: 70px;
+    background: #FFF;
+}
+.cone-cube::after {
+    transform: translate(-50%, -100%) rotateY(90deg);
+}
+.cone-cube .side {
+    display: grid;
+    place-content: center;
+    background: #270025;
+    border-top: 2px solid #FFF;
+    border-bottom: 2px solid #FFF;
+    font-size: 0.7em;
+}
+.side i {
+    color: #FC0;
+    background: -webkit-linear-gradient(#FF0,#FB0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transform: translate(1px);
+}
+.cone-cube .side.top {
+    transform: rotateX(90deg) translateZ(8px);
+    border-top: none;
+    border-bottom: none;
+}
+.pyramid {
+    transform: translate(-47.5%, -100%);
+    width: 70px;
+    height: 70px;
+}
+.pyramid .side::before, .pyramid .side::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: #270025;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+.pyramid .side::after {
+    width: 70%;
+    height: 70%;
+    background: url(ramadan.png), linear-gradient(#FF0, #FB0);
+    background-size: cover;
+    background-position: center;
+}
+.pyramid .side.front {
+    transform: rotateX(29deg) translate3D(0px, 10px, 14px);
+}
+.pyramid .side.back {
+    transform: rotateX(-29deg) translate3D(0px, 10px, -14px);
+}
+.pyramid .side.left {
+    transform: rotateY(90deg) rotateX(-29deg) translate3D(0px, 10px, -14px);
+}
+.pyramid .side.right {
+    transform: rotateY(90deg) rotateX(29deg) translate3D(0px, 10px, 14px);
+}
+.v-circle {
+    width: 100px;
+    height: 100px;
+    background: #FFFD;
+    background: radial-gradient(#FC0, #fd9800, #222);
+    border-radius: 50%;
+    transform: translate(-47.5%, -50%) rotateX(90deg) translateZ(7.5px);
+}
+.v-circle.vc-2 {
+    transform: translate(-47.5%, -50%) rotateX(270deg) translateZ(7.5px);
+}
+.unit {
+    width: 6px;
+    height: 16px;
+    background: #FF0;
+    border-top: 3px solid #270025;
+    border-bottom: 3px solid #270025;
+    animation: lighting .2s infinite alternate;
+    transform-style: preserve-3d;
+}
+@keyframes lighting {
+    0% {
+        background: #FF0;
+    }
+    100% {
+        background: #F90;
+    }
+}
+.yellow {
+    background: #FF0;
+}
+.orange {
+    background: #F90;
+}
+.middle {
+    transform: translate(-47.5%, -90%);
+    width: 40px;
+    height: 130px;
+}
+.middle .side {
+    background: radial-gradient(#FC09, #fd9800, #222);
+    border: 15px solid #270025;
+    transform-style: preserve-3d;
+}
+.middle .side::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-origin: top;
+    transform: translate3D(-50%, -50%, 15px) rotateX(-6deg);
+    width: calc(100% + 60px);
+    height: calc(100% + 30px);
+    background: #FFF4;
+    clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+}
+
+.icons {
+    position: absolute;
+    top: -15px;
+    width: 15px;
+    height: calc(100% + 30px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 0.6em;
+}
+.left-icons {
+    left: -15px;
+}
+.right-icons {
+    right: -15px;
+}
+.end {
+    transform: translate(-47.5%, 18%);
+}
+.kara {
+    width: 45px;
+    height: 45px;
+}
+.kara .side {
+    transform-style: preserve-3d;
+}
+.kara .side::before, .kara .side::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-origin: top;
+    transform: translate3D(-50%, -50%, 1px) rotateX(33.3deg);
+    width: 87%;
+    height: 100%;
+    background: #270025;
+    background: linear-gradient(to top,#270025 50%, #FC0 50%);
+    clip-path: polygon(0% 0%, 100% 0%, 50% 100%, 50% 100%);
+}
+.kara .side::after {
+    transform: translate3D(-50%, -50%, 0px) rotateX(33.3deg);
+    width: calc(100% + 50px);
+    background: #FFF4;
+    background: linear-gradient(#270025 50%, #FC0 50%);
+    clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+}
+
+.end-cube {
+    width: 43px;
+    height: 30px;
+}
+.end-cube .side {
+    clip-path: polygon(0% 0%, 0% 100%, 25% 100%, 25% 25%, 75% 25%, 75% 75%, 25% 75%, 25% 100%, 100% 100%, 100% 0%);
+    background: #FC0;
+    background: linear-gradient(#270025, #F90, #FC0, #F90, #270025);
+}
+.middle i {
+    text-shadow: none;
+    animation: oOoO 0.2s infinite ease-in-out alternate;
+}
+
+@keyframes oOoO {
+    to {
+        text-shadow: 0px 1px 1px #FF0, 1px 0px 1px #FF0, 0px -1px 1px #FF0, -1px 0px 1px #FF0;
+    }
+}
+
+/* 
+  Project: CSS Glowing Button
+  Created: Sunday, 06 March 2022
+  Author: Jamshid Elmi 
+  Tutorial: https://youtu.be/b_8fHNIHFk4
+*/
+
+/* button */
+.btn {
+  margin: 100px;
+  padding: 15px 40px;
+  border: none;
+  outline: none;
+  color: #FFF;
+  width: 220px; 
+  cursor: pointer;
+  position: relative;
+  z-index: 0;
+  border-radius:12px;
+}
+.btn::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #333;
+  left: 0;
+  top: 0;
+  border-radius: 10px;
+}
+/* glow */
+.btn::before {
+  content: "";
+  background: linear-gradient(
+    45deg,
+    #FF0000, #FF7300, #FFFB00, #48FF00,
+    #00FFD5, #002BFF, #FF00C8, #FF0000
+  );
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  background-size: 600%;
+  z-index: -1;
+  width: calc(100% + 4px);
+  height:  calc(100% + 4px);
+  filter: blur(8px);
+  animation: glowing 20s linear infinite;
+  transition: opacity .3s ease-in-out;
+  border-radius: 10px;
+  opacity: 0;
+}
+
+@keyframes glowing {
+  0% {background-position: 0 0;}
+  50% {background-position: 400% 0;}
+  100% {background-position: 0 0;}
+}
+
+/* hover */
+.btn:hover::before {
+  opacity: 1;
+}
+
+.btn:active:after {
+  background: transparent;
+}
+
+.btn:active {
+  color: #000;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div id="container" class="_3d">
+<div id="cone" class="_3d">
+<div class="cone-cube pos-center _3d">
+<div class="side front"><i class="fa-solid fa-moon"></i></div>
+<div class="side back"><i class="fa-solid fa-moon"></i></div>
+<div class="side left"><i class="fa-solid fa-moon"></i></div>
+<div class="side right"><i class="fa-solid fa-moon"></i></div>
+<div class="side top"></div></div>
+<div class="pyramid pos-center _3d">
+<div class="side front"></div>
+<div class="side back"></div>
+<div class="side left"></div>
+<div class="side right"></div>
+</div>
+<div class="v-circle vc-1 pos-center"></div>
+<div class="v-circle vc-2 pos-center"></div></div>
+<div class="middle pos-center _3d">
+<div class="side front">
+<div class="left-icons icons"></div>
+<div class="right-icons icons"> </div></div>
+<div class="side back">
+<div class="left-icons icons"> </div>
+<div class="right-icons icons"> </div></div>
+<div class="side left">
+<div class="left-icons icons"></div>
+<div class="right-icons icons"> </div></div>
+<div class="side right">
+<div class="left-icons icons"></div>
+<div class="right-icons icons"> </div></div></div>
+<div class="end pos-center _3d">
+<div class="end-cube _3d">
+<div class="side front"></div>
+<div class="side back"></div>
+<div class="side left"></div>
+<div class="side right"></div> </div>
+<div class="kara _3d">
+<div class="side front"></div>
+<div class="side back"></div>
+<div class="side left"></div>
+<div class="side right"></div> </div></div></div>
+<button class="btn">
+كل عام وانتم بخير  
+</button>
+<script>
+let container = document.getElementById('container');
+let cone = document.getElementById('cone');
+let icons = document.querySelectorAll('.icons');
+
+for (let ico = 0; ico < icons.length; ico++) {
+    icons[ico].innerHTML = `
+        <i class="fas fa-moon"></i>
+        <i class="fa-regular fa-star"></i>
+        <i class="fa-solid fa-sun"></i>
+        <i class="fa-regular fa-moon"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-regular fa-sun"></i>
+    `;
+}
+
+const units = [];
+
+for(i = 0; i < 55; i++) {
+units[i] = document.createElement('div');
+units[i].classList.add('unit', 'pos-center');
+units[i].style.cssText = `
+transform: rotateY(${i * (360 / 55)}deg) translate3D(-50%, -50%, 50px);
+animation-delay: ${i * 0.1}s; `;
+cone.appendChild(units[i]);
+}
+
+function set3D(parent) {
+    parentWidth = document.querySelector(`.${parent}`).clientWidth;
+let front = document.querySelector(`.${parent} .side.front`);
+let left = document.querySelector(`.${parent} .side.left`);
+let back = document.querySelector(`.${parent} .side.back`);
+let right = document.querySelector(`.${parent} .side.right`);
+front.style.transform = `translateZ(${parentWidth * 0.5}px)`;
+left.style.transform = `rotateY(90deg) translateZ(${parentWidth * 0.5}px)`;
+back.style.transform = `rotateY(180deg) translateZ(${parentWidth * 0.5}px)`;
+right.style.transform = `rotateY(270deg) translateZ(${parentWidth * 0.5}px)`;
+}
+set3D('cone-cube');
+set3D('middle');
+set3D('kara');
+set3D('end-cube');
+</script>
+</body>
+</html>
